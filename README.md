@@ -1,8 +1,55 @@
-# Film engine research
+# Film engine · Research roadmap
 
-This project studies how digital camera exposures translate to a Kodak VISION3 500T (5219) negative model. The [Python implementation](film5219/README.md) combines published sensitometry and spectral curves with an experimental scanner, spatial response and grain model. The [highlight study](film5219/HIGHLIGHTS.md) isolates a pink cast introduced when viewing the negative.
+**Can a single RAW predict a developed Kodak VISION3 500T negative?** We can simulate the chain and check parts of it against published curves. The decisive experiment still needs synchronized camera originals and ungraded 5219 scans from a held-out roll.
 
-These experiments compare predictions. Physical validation still requires paired exposures and characterized scans. The [source manifest](film5219/sources/manifest.json) records data provenance and checksums. See the [profile documentation](film5219/README.md) for attribution, transformations, usage terms, and instructions for obtaining original inputs.
+[Run the engine](#getting-started) · [Reproduce the studies](#reproduction-guide) · [Browse findings](research/) · [Read the full brief](#complete-research-brief) · [Plan the capture](research/validation/)
+
+## Where the project stands
+
+| Evidence | Finding | Limit |
+|---|---|---|
+| [Milestone 0](research/01-grain/) | 265,500 synthetic trials, 16 radial frequency bands and 5 aperture sizes passed the recorded tolerances. | Fixed-radius model. The full shader test suite remains open. |
+| [Optics](research/02-optics/) | Spatial response RMSE fell from 0.1742 to 0.0635. | Interleaved frequencies on one published chart. |
+| [Camera](research/03-camera/) | A 3 × 3 matrix reduced mean simulated skin error from 0.164 to 0.106 EV at 3200 K. | Sony sensitivity data and simulated spectra. |
+| [Negative](research/04-negative/) | The fitted neutral spectrum has 0.00556 D RMS residual. | Only a single midscale neutral constrains dye scales. |
+| [Viewing](research/07-viewing/) | The pink highlight cast fell from 12.55 to under 0.011 codes of peak channel spread on the 3200 K neutral ramp. | Tests the viewer on neutral inputs. |
+| [Physical validation](research/validation/) | Two public comparisons include real 5219. | Graded DPX files cannot establish linear negative accuracy. |
+
+**Next decision** — verify one normal ECN-2 pair and measure scanner repeatability before funding further physical complexity. The [source register](validation/README.md#which-files-are-worth-acquiring) identifies which public material can answer each question.
+
+## System architecture
+
+```mermaid
+flowchart LR
+    A[Camera RAW] --> B[Linear camera RGB]
+    B --> C[Relative layer exposure]
+    L[Measured spectra] --> C
+    C --> D[Spatial response]
+    D --> E[Characteristic curves and grain]
+    E --> F[Spectral negative]
+    F --> G[Linear scanner transmission]
+    G --> H[Positive viewer]
+    F -. planned .-> I[Projected print]
+    F -. planned .-> J[Reflective print]
+```
+
+Calibrate the negative in density space. Score the viewer separately so display choices cannot conceal errors in the negative. Keep physical units, fitted parameters and creative controls separate in each experiment.
+
+## Twelve-week roadmap
+
+The schedule begins when capture access is available. Weeks describe a proposed first cycle. A prototype can exist before its measurement gate passes.
+
+| Stage | Status | Deliverable | Advance when |
+|---|---|---|---|
+| M0 · Reference | Partial | [FP64 grain and covariance checks](research/01-grain/) | Extend the tested cases to variable radii, boundaries and independent backend repeatability. |
+| M1 · Weeks 1–2 | Needs captures | [Paired frames and characterized scanner](research/validation/) | Frame IDs, exposure, transfer, alignment and repeatability survive an acquisition audit. |
+| M2 · Weeks 3–4 | Prototype | [Camera projection](research/03-camera/) and [deterministic negative](research/04-negative/) | Beat matrix plus curves and LUT baselines on held-out density beyond measurement uncertainty. |
+| M3 · Weeks 5–6 | Simulated | [Grain statistics](research/08-statistics/) | Match aperture RMS, cross-channel spectra and independent flats after separating scanner noise. |
+| M4 · Weeks 7–8 | Chart fit | [Halation and adjacency](research/02-optics/) | Predict unseen radial energy and edge profiles across field position and contrast. |
+| M5 · Weeks 9–10 | Viewer ready, prints open | [Positive viewing and prints](research/07-viewing/) | Validate projected and reflective positives separately under recorded viewing conditions. |
+| M6 · Weeks 11–12 | CPU baseline | [Deployment](research/performance/) and [blind evaluation](research/validation/) | Freeze the model, report 4K timing and memory, then score fidelity and preference separately. |
+
+**Later research** — prioritize [spectral ambiguity](research/03-camera/), [crystal scattering](research/05-crystals/) or [exposure duration](research/06-reciprocity/) when a measured residual justifies the work. Retain the simpler model for a statistical tie.
 
 ## Getting started
 
@@ -93,7 +140,7 @@ See [the implementation notes](film5219/README.md) for profile origins and [the 
 (cd film5219 && python gallery.py results && python highlight_check.py results)
 ```
 
-For the Sony control, subtract sensor black, normalize by usable range, combine greens, apply recorded white balance and preserve a clipping mask. Project camera RGB to film layers, set one exposure for both branches, and reuse the public negative when comparing viewer versions. The [highlight report](film5219/HIGHLIGHTS.md) explains the 257-point neutral correction. On a 501-sample 3200 K ramp, peak channel spread fell from 12.55 to 0.011 sRGB codes or less. Inspect [measurements and coordinates](validation/highlights/) alongside generated PNGs. Bright colored objects can also shift.
+For the Sony control, subtract sensor black, normalize by usable range, combine greens, apply recorded white balance and preserve a clipping mask. Project camera RGB to film layers, set one exposure for both branches, and reuse the public negative when comparing viewer versions. The [highlight report](film5219/HIGHLIGHTS.md) explains the 257-point neutral correction. On a 501-sample 3200 K ramp, peak channel spread fell from 12.55 to 0.011 sRGB codes or less. Inspect [measurements and coordinates](research/07-viewing/highlights/) alongside generated PNGs. Bright colored objects can also shift.
 
 ### 6. Measure cost and plan the blind study
 
@@ -107,9 +154,9 @@ Use the [capture design](validation/README.md#the-next-experiment-that-can-chang
 
 ## Complete research brief
 
-The following is the original project specification. The guide above reports progress. Proposed experiments and deliverables below remain objectives wherever results are absent.
+The [standalone brief](research/brief.md) is reproduced here in full. The guide above reports progress. Proposed experiments and deliverables below remain objectives wherever results are absent.
 
-## Research assignment — A physically based film engine
+### Research assignment — A physically based film engine
 
 ### Mission
 

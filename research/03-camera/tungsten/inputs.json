@@ -1,0 +1,59 @@
+{
+  "studio": {
+    "name": "Alexa-Day.zip",
+    "ev": 0,
+    "sha256": "a6e8a3fe3556d841e63c3b1cb70c5b1b1f109b3b4fd2b81c660ffc561fb4dbda",
+    "license": null,
+    "url": "https://www.cinematography.net/UWE-2015/RAW/Alexa-Day.zip",
+    "credit": "CML / CMIR UWE Camera Tests, January 2015. Research comparison crops.",
+    "crops": {
+      "left": [
+        656,
+        0,
+        1460,
+        804
+      ],
+      "right": [
+        1658,
+        0,
+        2402,
+        744
+      ]
+    }
+  },
+  "dancers": {
+    "name": "a4883-DSC_0304.dng",
+    "ev": 0,
+    "sha256": "8bbdc1abdb237453e84ddbd4660d2b41daedad30745ed76b5d401bda583de3ce",
+    "license": "LicenseAdobeMIT",
+    "url": "https://data.csail.mit.edu/graphics/fivek/img/dng/a4883-DSC_0304.dng"
+  },
+  "street": {
+    "name": "a3205-dgw_042.dng",
+    "ev": 1,
+    "sha256": "4a91032b8f04080efff1079ef3964f34307e025d99477b313d4231a6626a33ed",
+    "license": "LicenseAdobe",
+    "url": "https://data.csail.mit.edu/graphics/fivek/img/dng/a3205-dgw_042.dng"
+  },
+  "sign": {
+    "name": "a0596-NKIM_135.dng",
+    "ev": 0,
+    "sha256": "5ffa2b523855deecdd308c462ec07d95558f601e8b26d2abc57aef6097300bff",
+    "license": "LicenseAdobe",
+    "url": "https://data.csail.mit.edu/graphics/fivek/img/dng/a0596-NKIM_135.dng"
+  },
+  "dinner": {
+    "name": "a4283-20090417_at_00h57m06__MG_1696.dng",
+    "ev": 1.25,
+    "sha256": "6a3a4a9f146aa3acc6b75703f7d3aaad036d0356f551aafe4558f4e2d3f2cf87",
+    "license": "LicenseAdobeMIT",
+    "url": "https://data.csail.mit.edu/graphics/fivek/img/dng/a4283-20090417_at_00h57m06__MG_1696.dng"
+  },
+  "lanterns": {
+    "name": "a3068-dgw_040.dng",
+    "ev": 0.5,
+    "sha256": "2455defeb15c2fa10fdea555a963ff9af072402440341bd540d22ae5600e670e",
+    "license": "LicenseAdobe",
+    "url": "https://data.csail.mit.edu/graphics/fivek/img/dng/a3068-dgw_040.dng"
+  }
+}
