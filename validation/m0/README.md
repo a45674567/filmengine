@@ -53,3 +53,16 @@ For each field, subtract the known mean, compute an orthonormal FFT, check Parse
 Case 1 at side 16 gave −0.926% ± 1.225%. This interval crosses the −2% limit. The initial result is inconclusive. The [replication](confirm.py) uses an independent, fixed 32,768 fields starting at seed 500000000, retaining all five aperture sizes, the same simultaneous 95% intervals and the original margin. The fourfold sample size halves the expected uncertainty. Keep the two runs separate.
 
 Run `python spatial.py` after simulation and `python confirm.py` to regenerate the independent aperture experiment.
+
+## Independent confirmation and sharp edge
+
+The [fresh case 1 run](results_m0/confirmation.csv) passed all five aperture sizes. For the 16 × 16 average the variance error was +0.043% ± 0.621%. The largest bound was 0.665%, below 2%. The earlier 8,192-tile result stays visible in the first-run table.
+
+[Step experiment](edge.py) places independent Poisson centers at density settings 0.2 to the left of the origin and 1.0 to the right. These are input densities. Clouds can cross the boundary, so the output density changes gradually. The expected density is 0.2 plus 0.8 times the fraction of the expected absorbing area on the right. The [shell integral](theory.py) averages radii before dividing by expected area. At the boundary symmetry predicts 0.6 D. At ±2 nominal radii the endpoints reach the requested densities.
+
+A separate NumPy PCG64 sampler covers the two 4 × 20 rectangles around each 16-unit profile, including the maximum radius on every side. The [nonperiodic renderer](edge.cpp) accumulates 128 samples per column. Estimate uncertainty across entire independent profiles, using nine simultaneous intervals per case. Each 2,048-profile pilot sets a fresh main sample size for a target half-width of 0.002 D, in multiples of 256 with a floor of 8,192. The [787,456 main profiles](results_m0/step.csv) passed at all 54 positions. The largest error including the adjusted half-width and quadrature change was 0.003383 D.
+
+```sh
+g++ -std=c++17 -fopenmp -fPIC -shared -ffp-contract=off -O3 edge.cpp -o cache/edge.so
+python edge.py
+```
