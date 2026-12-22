@@ -142,6 +142,8 @@ See [the implementation notes](film5219/README.md) for profile origins and [the 
 
 For the Sony control, subtract sensor black, normalize by usable range, combine greens, apply recorded white balance and preserve a clipping mask. Project camera RGB to film layers, set one exposure for both branches, and reuse the public negative when comparing viewer versions. The [highlight report](film5219/HIGHLIGHTS.md) explains the 257-point neutral correction. On a 501-sample 3200 K ramp, peak channel spread fell from 12.55 to 0.011 sRGB codes or less. Inspect [measurements and coordinates](research/07-viewing/highlights/) alongside generated PNGs. Bright colored objects can also shift.
 
+For the [controlled tungsten portraits and five night scenes](research/03-camera/tungsten/), use the dedicated ARRI and DNG workflow. It records source hashes, exposure choices and white-balance evidence and produces a three-way comparison viewer. The images stay local under their source terms.
+
 ### 6. Measure cost and plan the blind study
 
 ```sh

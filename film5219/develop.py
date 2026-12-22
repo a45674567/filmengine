@@ -27,6 +27,10 @@ def neutral_curve(profile,anchor,trans,to_rgb):
     return weights,level,loge-level[:,None]
 
 def viewer(ps,inv,kelvin):
+    return layer_viewer(ps,np.linalg.inv(projection(kelvin))@inv)
+
+def layer_viewer(ps,to_rgb):
+    """Build the same viewer with a supplied layer-to-linear-RGB matrix."""
     # Neutral balance each negative on the same known zero-stop exposure.
     # One shared local density-to-log-exposure matrix for both versions.
     anchors={}
@@ -37,7 +41,6 @@ def viewer(ps,inv,kelvin):
         anchors[key]=d(np.zeros(3))
         slopes.append(np.stack([(d(x)-d(-x))/.2 for x in np.eye(3)*.1]))
     trans=np.linalg.inv(np.mean(slopes,axis=0))
-    to_rgb=np.linalg.inv(projection(kelvin))@inv
     curves={}
     if 'public' in ps:
         curves['public']=neutral_curve(ps['public'],anchors['public'],trans,to_rgb)

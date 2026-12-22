@@ -29,3 +29,15 @@ The [CML download labels](https://www.cinematography.net/edited-pages/CML-UWE-RA
 
 Review CML permissions and the FiveK [Adobe](https://data.csail.mit.edu/graphics/fivek/legal/LicenseAdobe.txt) and [Adobe–MIT](https://data.csail.mit.edu/graphics/fivek/legal/LicenseAdobeMIT.txt) research licenses first. The FiveK images are for noncommercial research. Original photographs and rendered comparisons are excluded from Git. Use the [experiment script](../../../film5219/tungsten.py) with the precise files listed in the manifest.
 
+After installing the main requirements, run from the checkout root. The fetcher downloads the licensed input files into an ignored cache. To use existing downloads, place the inputs and the two license texts named LicenseAdobe and LicenseAdobeMIT in that cache first.
+
+```sh
+python -m pip install colour-science==0.4.7 tifffile==2026.12.12
+(cd validation && python data.py spectral)
+cd film5219
+python tungsten_fetch.py cache
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 python tungsten.py cache ../validation/cache results/tungsten
+python tungsten_gallery.py results/tungsten
+```
+
+Open the generated Compare.html locally. The slider starts with RAW on the left. Select Previous 5219 for the highlight-only comparison. For pixel analysis use raw.png, previous.png and updated.png in each scene directory. The static panels and embedded previews are for visual review.
