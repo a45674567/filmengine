@@ -2,6 +2,10 @@
 
 **Keep the prototype experimental.** Two public tests give real 5219 and digital comparisons. Neither supplies native digital RAW paired with an ungraded, characterized 5219 negative. The strongest match I found for sale is a set of separately sold digital and film chart packs. I did not buy them. The included experiments reduce uncertainty about the numerical grain model, chart transcription and camera projection. They leave actual RAW-to-5219 fidelity unmeasured.
 
+## Milestone 0 extension
+
+The [expanded CPU reference](m0/) tests six grain models, four densities, sampling, a sharp edge and reproducibility. Run `python m0/verify.py` from this directory. See the [decision and results](../research/01-grain/) for the independent replication. The numerical study below records the earlier fixed-radius experiment.
+
 ## Which files are worth acquiring?
 
 | Source | What I could verify | Appropriate use |

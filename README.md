@@ -8,7 +8,7 @@
 
 | Evidence | Finding | Limit |
 |---|---|---|
-| [Milestone 0](research/01-grain/) | 265,500 synthetic trials, 16 radial frequency bands and 5 aperture sizes passed the recorded tolerances. | Fixed-radius model. The full shader test suite remains open. |
+| [Milestone 0](research/01-grain/) | All six CPU criteria passed across 24 model and density conditions. The main run used 1,532,640 fields. | GPU parity and physical grain calibration remain open. |
 | [Optics](research/02-optics/) | Spatial response RMSE fell from 0.1742 to 0.0635. | Interleaved frequencies on one published chart. |
 | [Camera](research/03-camera/) | A 3 × 3 matrix reduced mean simulated skin error from 0.164 to 0.106 EV at 3200 K. | Sony sensitivity data and simulated spectra. |
 | [Negative](research/04-negative/) | The fitted neutral spectrum has 0.00556 D RMS residual. | Only a single midscale neutral constrains dye scales. |
@@ -41,7 +41,7 @@ The schedule begins when capture access is available. Weeks describe a proposed 
 
 | Stage | Status | Deliverable | Advance when |
 |---|---|---|---|
-| M0 · Reference | Partial | [FP64 grain and covariance checks](research/01-grain/) | Extend the tested cases to variable radii, boundaries and independent backend repeatability. |
+| M0 · Reference | CPU passed | [FP64 grain and covariance checks](research/01-grain/) | The CPU reference is ready. Repeat the tests on any new GPU backend. |
 | M1 · Weeks 1–2 | Needs captures | [Paired frames and characterized scanner](research/validation/) | Frame IDs, exposure, transfer, alignment and repeatability survive an acquisition audit. |
 | M2 · Weeks 3–4 | Prototype | [Camera projection](research/03-camera/) and [deterministic negative](research/04-negative/) | Beat matrix plus curves and LUT baselines on held-out density beyond measurement uncertainty. |
 | M3 · Weeks 5–6 | Simulated | [Grain statistics](research/08-statistics/) | Match aperture RMS, cross-channel spectra and independent flats after separating scanner noise. |
@@ -98,7 +98,15 @@ The offline checks verify included data hashes, sample counts, uncertainty inter
 
 ### 2. Test the mathematical reference
 
-Read the [initial numerical audit](film5219/REVIEW.md) alongside the [larger experiment](validation/results.txt). The early high-density trial was underpowered. The later study used 265,500 independent periodic tiles across four densities. For each density, estimate optical density from mean transmission, compare variance with the Poisson prediction and repeat after a half-pixel translation. The recorded individual 95% intervals fit inside 0.005 D, 2% and 0.002 D respectively. This covers the tested cloud model and sampling grid only.
+The [Milestone 0 report](research/01-grain/) covers fixed and variable radii, opaque disks, both optical depths, sharp steps, aliasing, thread repeatability and tile boundaries. One aperture interval was inconclusive in the first run. A fresh 32,768-field replication resolved it under the original limit. The [offline verifier](validation/m0/verify.py) checks the published records without a compiler.
+
+```sh
+python validation/m0/verify.py
+```
+
+For full regeneration, follow the [experiment instructions](validation/m0/) using a Linux host with GCC, OpenMP and 7 GiB of free space.
+
+**Historical controls.** Read the [initial numerical audit](film5219/REVIEW.md) alongside the [larger experiment](validation/results.txt). The early high-density trial was underpowered. The later study used 265,500 independent periodic tiles across four densities. For each density, estimate optical density from mean transmission, compare variance with the Poisson prediction and repeat after a half-pixel translation. The recorded individual 95% intervals fit inside 0.005 D, 2% and 0.002 D respectively. This covers the tested cloud model and sampling grid only.
 
 ```sh
 (cd validation && python audit.py && python summarize.py && python verify.py)

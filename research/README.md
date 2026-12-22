@@ -6,7 +6,7 @@ Each folder records the current decision, evidence, limitations and next experim
 
 | Investigation | Key question | Current evidence |
 |---|---|---|
-| [01 · Grain formation](01-grain/) | Does the simulator reproduce the analytic random field? | FP64 tests with uncertainty intervals |
+| [01 · Grain formation](01-grain/) | Does the simulator reproduce the analytic random field? | [Six CPU criteria passed](../validation/m0/) with one independent replication |
 | [02 · Emulsion optics](02-optics/) | How much spatial detail survives? | Published MTF, fitted kernels and a geometric check |
 | [03 · Camera and spectra](03-camera/) | What information survives capture? | Metamers, spectral projections and [night studies](03-camera/tungsten/) |
 | [04 · Sensitometry](04-negative/) | Which negative parameters are constrained? | Characteristic curves and neutral dye fit |
