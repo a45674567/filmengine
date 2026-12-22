@@ -66,3 +66,13 @@ A separate NumPy PCG64 sampler covers the two 4 × 20 rectangles around each 16-
 g++ -std=c++17 -fopenmp -fPIC -shared -ffp-contract=off -O3 edge.cpp -o cache/edge.so
 python edge.py
 ```
+
+## Replay, independent backends and tile boundaries
+
+[Replay](replay.py) uses eight fresh fields per model and density. The same seeds run with one thread, four threads and four threads again. [All 24 SHA-256 triples](results_m0/replay.csv) agree, covering 192 full fields and their statistics. These hashes compare runs in the same environment. Standard-library distributions can differ between toolchains.
+
+An independent NumPy implementation uses direct squared distances and scatter-add on the exported event lists. The maximum absolute pixel difference across all 3,145,728 unshifted samples was 3.34 × 10⁻¹⁶ or less. Mean, second moment and shifted mean agreed within 4.56 × 10⁻¹⁵. These are paired numerical checks. For a distributional comparison using independent draws, the step endpoints at ±2 are homogeneous patches at densities 0.2 and 1. Their PCG64 samples and nonperiodic renderer can be compared with the periodic C++ Poisson simulations.
+
+For [tile seams](results_m0/seams.csv), Philox keys use world-cell coordinates. A cell crossing the density step is thinned by the center position of each grain. The test regenerates the scene in reverse order across 16 unequal rectangles at each of two grid phases for six cases. A two-unit overlap includes all possible contributors. Every reassembled image matched the whole field byte for byte. Omitting overlap as a negative control changed 407 to 2,977 of 4,096 pixels per scene. These are CPU results. Repeat the same cases on any new shader implementation.
+
+Run `python replay.py` with both libraries compiled on Linux with GNU OpenMP.
