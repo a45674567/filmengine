@@ -9,3 +9,6 @@ __pycache__/
 *.zip
 cache/
 results/
+
+*.npy
+/validation/tiles

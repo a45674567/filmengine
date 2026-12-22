@@ -1,0 +1,9 @@
+13 red border DN 1728 1712 median effective D 0.5508 clip% 0.0
+17 red border DN 1601 1628 median effective D 0.4242 clip% 0.0
+18 red border DN 1555 1591 median effective D 0.5583 clip% 0.0
+13 green border DN 4310 4294 median effective D 0.641 clip% 0.1704
+17 green border DN 3640 3762 median effective D 0.4745 clip% 0.1623
+18 green border DN 3006 3113 median effective D 0.6794 clip% 0.0669
+13 blue border DN 2846 2871 median effective D 0.5387 clip% 0.1716
+17 blue border DN 1357 1383 median effective D 0.2423 clip% 0.0092
+18 blue border DN 3783 3856 median effective D 0.635 clip% 0.1804

@@ -1,0 +1,21 @@
+import numpy as np
+from matplotlib import pyplot as plt
+plt.rcParams.update({'font.size':11,'axes.spines.top':False,'axes.spines.right':False,'axes.edgecolor':'#96a4b8','text.color':'#172d46','axes.labelcolor':'#172d46','xtick.color':'#49566a','ytick.color':'#49566a'})
+m=np.loadtxt('mtf.csv',delimiter=',',skiprows=1)
+fig,axs=plt.subplots(1,3,figsize=(12,4.25),sharey=True)
+fig.subplots_adjust(left=.075,right=.98,bottom=.24,top=.73,wspace=.09)
+fig.text(.073,.91,'5219 sharpness compared with the published film response',fontsize=18,weight='bold')
+fig.text(.073,.84,'Open circles mark the six frequencies excluded from fitting. Each panel uses an 8 µm sampling pitch.',fontsize=11)
+for i,(ax,ch,col) in enumerate(zip(axs,['Red','Green','Blue'],['#b84439','#007969','#2366a2'])):
+    ax.set_title(ch,loc='left',color=col,weight='bold',fontsize=12)
+    ax.set_ylim(0,1.16)
+    ax.set_xlim(2,63)
+    ax.grid(axis='y',color='#e8edf1')
+    ax.plot(m[:,0],m[:,2+i],color='#21354a',lw=2,label='Kodak chart trace')
+    ax.plot(m[::2,0],m[::2,2+i],'o',color='#21354a',mfc='white',ms=6)
+    ax.plot(m[:,0],m[:,5+i],ls='--',color='#868c96',lw=2,label='Synthetic profile')
+    ax.plot(m[:,0],m[:,8+i],color=col,lw=2.4,label='Fitted candidate')
+    ax.set_xlabel('Cycles per mm')
+axs[0].set_ylabel('Relative response')
+fig.legend(*axs[1].get_legend_handles_labels(),ncol=3,loc='lower center',frameon=False)
+fig.savefig('mtf.png',dpi=160)

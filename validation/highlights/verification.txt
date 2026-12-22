@@ -1,0 +1,16 @@
+3200 K max neutral RGB spread in 8-bit units 12.552485806345572 0.01066918627853397
++2 EV [217.50457519 204.96467936 210.58536852] [208.20863035 208.202859   208.20256505]
+5500 K max neutral RGB spread in 8-bit units 11.870512748835267 0.010306270858023936
++2 EV [216.66954349 204.81182258 211.05612471] [207.93476548 207.92917932 207.9292345 ]
+13 matched archived RAW view, original, before and linear public negative
+13 raw [207.97 206.73 195.17] Yprime 206.16
+13 public_before [206.12 193.79 189.14] Yprime 196.08
+13 public [197.67 196.72 186.28] Yprime 196.16
+17 matched archived RAW view, original, before and linear public negative
+17 raw [217.28 164.46  62.84] Yprime 168.35
+17 public_before [214.19 155.04  19.53] Yprime 157.83
+17 public [211.74 156.41  16.18] Yprime 158.05
+18 matched archived RAW view, original, before and linear public negative
+18 raw [222.64 237.11 253.42] Yprime 235.21
+18 public_before [218.15 215.35 229.44] Yprime 216.96
+18 public [208.8  218.38 226.9 ] Yprime 216.96
