@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5219 • RAW comparison</title>
+<style>
+*{box-sizing:border-box}body{background:#151718;color:#edebe4;font:15px/1.45 system-ui;margin:0}main{width:min(94vw,1280px);margin:18px auto}header,nav,.bar,.controls,footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 15px;justify-content:space-between}h1{font-size:clamp(20px,3vw,30px);font-weight:570;letter-spacing:-.04em;margin:0}button,select{font:inherit;color:inherit;border:1px solid #46474a;border-radius:6px;padding:6px 11px;background:#222427;cursor:pointer}button[aria-pressed=true]{color:#1d1a18;background:#f4c27d;border-color:transparent}nav{gap:6px}.bar,footer{margin:12px 0;color:#b9b9b9;font-size:13px}.stage{background:#0e0f10;overflow:auto;max-height:66vh;border-radius:5px}#box{width:min(100%,calc(66vh * var(--ratio)));aspect-ratio:var(--ratio);position:relative;margin:auto;--split:50%;touch-action:pan-y;cursor:ew-resize}img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#left{clip-path:inset(0 calc(100% - var(--split)) 0 0)}#line{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:#fff9e5;box-shadow:0 0 3px #000;pointer-events:none}#line:after{content:'↔';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:#fff9e5;color:black;padding:4px 9px;font-size:19px}#box.zoom{width:var(--native);cursor:auto;touch-action:auto}.controls{margin:12px 0}.controls span{color:#f4c27d;font-weight:600}input{flex:1;min-width:80px;accent-color:#f4c27d}a{color:#d6d5cd}footer{border-top:1px solid #414244;padding-top:10px}small{color:#aeada6}
+</style>
+<main>
+<header><h1>Kodak 5219 &nbsp; / &nbsp; Highlight comparison</h1><nav aria-label="Scene"></nav></header>
+<div class="bar"><span id="meta"></span><button id="zoom" aria-pressed="false">View at 100%</button></div>
+<div class="stage"><div id="box"><img id="right" alt="Updated public 5219 rendering"><img id="left" alt="Before"><div id="line"></div></div></div>
+<div class="controls"><select id="before" aria-label="Before image"><option value="1">Before correction</option><option value="0">RAW development</option></select><input id="split" aria-label="Comparison divider" type="range" min="0" max="100" value="50" step=".1"><span>After correction</span></div>
+<small>Drag the divider or use the slider. At 100% scroll to pan. Both views use the same 5219 negative. Only the highlight balance in the positive view changes. All film views are simulations.</small>
+<footer><span>Adapted from <a href="https://github.com/DhaliwalX/gold200-dataset">DhaliwalX digital photographs</a> &nbsp; / &nbsp; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span><span>JPEG previews &nbsp; / &nbsp; Lossless PNGs in the results archive</span></footer>
+</main>
+<script>
+const scenes=__PHOTOS__;
+const el=id=>document.getElementById(id),box=el('box'),slider=el('split'),before=el('before'),nav=document.querySelector('nav');
+let current='18';
+function move(v){slider.value=v;box.style.setProperty('--split',slider.value+'%')}
+function choose(id){
+ current=id;const s=scenes[id];el('meta').textContent='Sony A7C II   /   '+s.file+'   /   '+(s.ratio>1?'3072 × 2048':'2048 × 3072');
+ el('left').src=s.images[before.value];el('right').src=s.images[2];
+ box.style.setProperty('--ratio',s.ratio);box.style.setProperty('--native',(s.ratio>1?3072:2048)+'px');
+ for(const b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.id===id));
+ box.parentElement.scrollTo(0,0);
+}
+for(const [id,s] of Object.entries(scenes)){let b=document.createElement('button');b.textContent=s.label;b.dataset.id=id;b.onclick=()=>choose(id);nav.appendChild(b)}
+slider.oninput=()=>move(slider.value);before.onchange=()=>{el('left').src=scenes[current].images[before.value]};
+function drag(e){const r=box.getBoundingClientRect();move((e.clientX-r.left)*100/r.width)}
+box.onpointerdown=e=>{if(box.classList.contains('zoom'))return;box.setPointerCapture(e.pointerId);drag(e)};
+box.onpointermove=e=>{if(box.hasPointerCapture(e.pointerId))drag(e)};
+el('zoom').onclick=()=>{let on=box.classList.toggle('zoom');el('zoom').textContent=on?'Fit image':'View at 100%';el('zoom').setAttribute('aria-pressed',String(on));let p=box.parentElement;p.scrollTo((box.clientWidth-p.clientWidth)/2,(box.clientHeight-p.clientHeight)/2);move(50)};
+choose(current);
+</script>
+</html>

@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+*.pyc
+*.bin
+*.dng
+*.DNG
+*.ari
+*.ARW
+*.zip
+cache/
+results/

@@ -1,0 +1,127 @@
+{
+  "5219-scanity00086552.dpx": {
+    "group": "cml",
+    "sha256": "393bf823bb28940bc42e5ab1e5a9d514d601e56c1af92fb891f38ff2aa5bf912",
+    "url": "https://www.cinematography.net/Valvula/5219-scanity00086552.dpx"
+  },
+  "OpenFilm_LICENSE": {
+    "group": "included",
+    "sha256": "4f39fecc5d074a4795bb7c55c5aaad1a4505b5e022ae6c2c3b55b4f26e7c43fc",
+    "url": "https://raw.githubusercontent.com/xanderlzy/OpenFilm/0c08af05a9348a72f929c26a7faf4e97d0a2278a/LICENSE"
+  },
+  "OpenFilm_kodak-5219-type.json": {
+    "group": "included",
+    "sha256": "b4169fa13add2d4031836e2fad8d38a5fcbe06a6b0afe73bb1da7510473c3927",
+    "url": "https://raw.githubusercontent.com/xanderlzy/OpenFilm/0c08af05a9348a72f929c26a7faf4e97d0a2278a/data/stocks/kodak-5219-type.json"
+  },
+  "alexa-prores00086793.dpx": {
+    "group": "cml",
+    "sha256": "c268b317067a01c32becee328526e6315d6f26eabdc4266ec8524a43744aab85",
+    "url": "https://www.cinematography.net/Valvula/alexa-prores00086793.dpx"
+  },
+  "data_cameras_Sony_ILCE-7CM2_ssf.json": {
+    "group": "spectral",
+    "sha256": "eac920b246780a6299612a019500c0c11d0df8a2c801f11245a239a1311b9789",
+    "url": "https://raw.githubusercontent.com/OwlMightyCh/film-scan-calibration/f1275a95585284a965754cac5cd6f0826815cac5/data/cameras/Sony_ILCE-7CM2_ssf.json"
+  },
+  "data_standards_reflectance_munsell_matt.json": {
+    "group": "spectral",
+    "sha256": "d5ca66eb3927ff051431447d61b0c1ffb40b243693a2661a0ac345c441c464f1",
+    "url": "https://raw.githubusercontent.com/OwlMightyCh/film-scan-calibration/f1275a95585284a965754cac5cd6f0826815cac5/data/standards/reflectance/munsell_matt.json"
+  },
+  "data_standards_reflectance_nist_skin.json": {
+    "group": "spectral",
+    "sha256": "90de5e5e73ed105cdd4c2a17d1d09b61f4868bde87aad2737c185b492d88e1be",
+    "url": "https://raw.githubusercontent.com/OwlMightyCh/film-scan-calibration/f1275a95585284a965754cac5cd6f0826815cac5/data/standards/reflectance/nist_skin.json"
+  },
+  "epic-3-100087051.dpx": {
+    "group": "cml",
+    "sha256": "f5b1e9778669072d9ef14072e63363d1896ebe095c66f53f8cfc6103301322e3",
+    "url": "https://www.cinematography.net/Valvula/epic-3-100087051.dpx"
+  },
+  "film-scan-calibration_LICENSE-DATA": {
+    "group": "included",
+    "sha256": "0c30660b7cca50cfd6f721e0f05b2ae1f82058662ebbbd4e3749d7584d28b61d",
+    "url": "https://raw.githubusercontent.com/OwlMightyCh/film-scan-calibration/f1275a95585284a965754cac5cd6f0826815cac5/LICENSE-DATA"
+  },
+  "film-scan-calibration_V3500T_datasheet_curves.json": {
+    "group": "included",
+    "sha256": "9029f4a854ca7bab7c3515a011cba22053bb7e37142f017f8f08e2b719abbdc9",
+    "url": "https://raw.githubusercontent.com/OwlMightyCh/film-scan-calibration/f1275a95585284a965754cac5cd6f0826815cac5/data/films/V3500T_datasheet_curves.json"
+  },
+  "film-scan-calibration_V3500T_mtf.json": {
+    "group": "included",
+    "sha256": "982e4f02f13864a0e15e202a861e6cb54f1db7276ab3b7f9592f809aa82125b9",
+    "url": "https://raw.githubusercontent.com/OwlMightyCh/film-scan-calibration/f1275a95585284a965754cac5cd6f0826815cac5/data/films/V3500T_mtf.json"
+  },
+  "film-scan-calibration_Vision3_500T_dye_density.json": {
+    "group": "included",
+    "sha256": "aa2caf2c3300baf09b84ba0683d04b07c21951327a90696aeb1e294882d81b39",
+    "url": "https://raw.githubusercontent.com/OwlMightyCh/film-scan-calibration/f1275a95585284a965754cac5cd6f0826815cac5/data/films/Vision3_500T_dye_density.json"
+  },
+  "film-scan-calibration_Vision3_500T_spectral_sensitivity.json": {
+    "group": "included",
+    "sha256": "acee129f83148dbc59ef85dc2a71d94f1a071cd369fb54ddfcca87f978523dd4",
+    "url": "https://raw.githubusercontent.com/OwlMightyCh/film-scan-calibration/f1275a95585284a965754cac5cd6f0826815cac5/data/films/Vision3_500T_spectral_sensitivity.json"
+  },
+  "gold.zip": {
+    "group": "gold",
+    "sha256": "07b2ab7e81cb2e4397cde501cff4ec18652a67210829a24fa149d40e5b773684",
+    "url": "https://github.com/DhaliwalX/gold200-dataset/releases/download/v1.0/gold200-dataset-2026-10-14.zip"
+  },
+  "k.pdf": {
+    "group": "kodak",
+    "sha256": "6d037d8090373ee50d10bedfff3df14777a575dd107c50edcafc7ec5862d0972",
+    "url": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-5219-7219-technical-information.pdf"
+  },
+  "oldK.pdf": {
+    "group": "kodak",
+    "sha256": "bcf82ca05b991505ea5cdd198875128e724195eabed43976e0ccf7aec3b083c8",
+    "url": "https://www.kodak.com/content/products-brochures/Film/VISION3_5219_7219_Technical-data.pdf"
+  },
+  "skin-1.dpx": {
+    "group": "cml",
+    "sha256": "bd22dc7e032726208e06bcafb546654a69967815ecf4ae2dd86feca66d5c42d7",
+    "url": "https://cinematography.net/Skin/skin-1.dpx"
+  },
+  "skin-2.dpx": {
+    "group": "cml",
+    "sha256": "1cdd0efc6624179535370a878681a6ad530d9b2a5cd3fc5066aae42737d7d62a",
+    "url": "https://cinematography.net/Skin/skin-2.dpx"
+  },
+  "skin-3.dpx": {
+    "group": "cml",
+    "sha256": "354f3edf7de061936198ac3e40072306e77a4da0dcf5a77bc68d63a824c7b2bc",
+    "url": "https://cinematography.net/Skin/skin-3.dpx"
+  },
+  "skin-4.dpx": {
+    "group": "cml",
+    "sha256": "64479b7807730db27fcade87abdc9450e9f72474f7317ae661f220f7a867a9da",
+    "url": "https://cinematography.net/Skin/skin-4.dpx"
+  },
+  "skin-5.dpx": {
+    "group": "cml",
+    "sha256": "a5cdb268eff252d4f7dc743a2da2b6365d1c419557d22fc21483bb4dc8e34624",
+    "url": "https://cinematography.net/Skin/skin-5.dpx"
+  },
+  "skin-6.dpx": {
+    "group": "cml",
+    "sha256": "7800f6cefc08ac44ba2ebba3cdf7e4edbe47787d024cd2eaf5fc2ae506620232",
+    "url": "https://cinematography.net/Skin/skin-6.dpx"
+  },
+  "spectral_film_lut_LICENSE": {
+    "group": "included",
+    "sha256": "3cdc90b3e7727be6e5930102fadeaf35cf3d3bd7c492b90d6d16fb9ad8c3a1bd",
+    "url": "https://raw.githubusercontent.com/JanLohse/spectral_film_lut/dd6b3ff2131c3c52ffabcc72196d71d73e717a2c/LICENSE"
+  },
+  "spectral_film_lut_kodak_5219.py": {
+    "group": "included",
+    "sha256": "7d690cac611a47c5b80dd6e47f7fb752822ca00764406961b6191838b7309185",
+    "url": "https://raw.githubusercontent.com/JanLohse/spectral_film_lut/dd6b3ff2131c3c52ffabcc72196d71d73e717a2c/src/spectral_film_lut/data/negative_film/kodak_5219.py"
+  },
+  "spektrafilm_kodak_vision3_500t.json": {
+    "group": "other",
+    "sha256": "d7beca68bf16db88dbb7373fd13a6a1150a57a911a54bb0309a760a6f9883329",
+    "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/3bb2c2d2801ff68b92019cf1dbcbb133d60832bc/src/spektrafilm/data/profiles/kodak_vision3_500t.json"
+  }
+}
