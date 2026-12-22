@@ -76,3 +76,17 @@ An independent NumPy implementation uses direct squared distances and scatter-ad
 For [tile seams](results_m0/seams.csv), Philox keys use world-cell coordinates. A cell crossing the density step is thinned by the center position of each grain. The test regenerates the scene in reverse order across 16 unequal rectangles at each of two grid phases for six cases. A two-unit overlap includes all possible contributors. Every reassembled image matched the whole field byte for byte. Omitting overlap as a negative control changed 407 to 2,977 of 4,096 pixels per scene. These are CPU results. Repeat the same cases on any new shader implementation.
 
 Run `python replay.py` with both libraries compiled on Linux with GNU OpenMP.
+
+## Final density and variance checks
+
+All 24 rows of [the main run](results_m0/moments.csv) passed. The worst absolute errors including the respective individual 95% half-widths were 0.003107 D for pooled density, 1.577% for transmission variance and 0.000406 D for paired translation. These are upper bounds rounded outward. The three maxima can occur in different rows.
+
+In the table, x, y and z are sums of tile means of transmission, squared transmission and shifted transmission. The six columns xx through zz are sums of products of those tile statistics. They retain the paired covariance required to verify all three intervals. Relative errors and their half-widths in CSV files are fractions. Densities use base-ten optical density units.
+
+For the additional cross-backend check, [the verifier](verify.py) compares independent estimates at each step endpoint against its uniform counterpart. It combines standard errors with a Welch approximation and Bonferroni adjustment across 12 contrasts. The largest absolute difference plus uncertainty was 0.003943 D, inside the 0.005 D density tolerance. These post hoc contrasts supplement the predeclared paired replay tests.
+
+## Rebuild or audit
+
+From the repository root run `python validation/m0/verify.py` to check every table offline. The verifier recomputes the predictions, error intervals and experimental coverage. It checks the saved replay hashes for equality. To exercise the native code and generate new hashes run `bash validation/m0/run.sh`. This regenerates the records and plot, writes about 6.1 GiB of ignored intermediate files, and requires Linux, GNU OpenMP and the main Python requirements. For individual stages use the commands above. The included run used Python 3.12.14, NumPy 2.3.5, SciPy 1.17.0, GCC 14.2.0 on x86-64 Linux and four OpenMP threads for the main experiment.
+
+[Plot source](report.py) · [Milestone decision](../../research/01-grain/) · [Original experiment](../README.md)
