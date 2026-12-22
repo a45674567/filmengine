@@ -36,3 +36,20 @@ g++ -std=c++17 -fopenmp -fPIC -shared -ffp-contract=off -O3 fields.cpp -o cache/
 python pilot.py
 python simulate.py
 ```
+
+## Spectral sampling and aliasing
+
+At D = 1, the six cases contribute 49,152 independent fields. The [continuous reference](theory.py) integrates the lens common to two disks before sampling the covariance. The opaque case uses the analytic intersection area. Gaussian cases integrate the product of absorptions over the lens, then average over the radius distribution including both clamped masses. The lookup grid contains 4,097 separations. Doubling quadrature order from 32 to 64 changed any predicted band by less than 2 × 10⁻⁹ relative. The reported bound includes this change as a numerical sensitivity check.
+
+For each field, subtract the known mean, compute an orthonormal FFT, check Parseval energy and multiply squared magnitude by sample area. Average powers in annuli before estimating uncertainty across fields. The prediction uses a standard FFT of sampled covariance with the same area scaling. For twofold decimation per axis, sum the four folded zones. For a 2 × 2 box first multiply by the separable cosine-squared power response. The finite-aperture prediction uses triangular lag weights on both axes. All four tests use the same fields.
+
+| [First run](results_m0/spatial.csv) | Intervals inside margin | Worst absolute error plus adjusted half-width and numerical change |
+|---|---:|---:|
+| Native bands | 96 / 96 | 2.191% |
+| Decimated point samples | 48 / 48 | 2.098% |
+| Decimated box averages | 48 / 48 | 2.082% |
+| Aperture variance | 29 / 30 | 2.151% |
+
+Case 1 at side 16 gave −0.926% ± 1.225%. This interval crosses the −2% limit. The initial result is inconclusive. The [replication](confirm.py) uses an independent, fixed 32,768 fields starting at seed 500000000, retaining all five aperture sizes, the same simultaneous 95% intervals and the original margin. The fourfold sample size halves the expected uncertainty. Keep the two runs separate.
+
+Run `python spatial.py` after simulation and `python confirm.py` to regenerate the independent aperture experiment.
