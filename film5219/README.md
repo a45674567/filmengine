@@ -28,6 +28,19 @@ python develop.py frame17-UPS02735.ARW output --kelvin 5500 --ev 0 --seed 5220
 
 Choose 3200 or 5500 K for the camera projection. Use `--clean` to disable grain. The Sony decoder is intentionally restricted to the tested Bayer layout, dimensions and camera matrix. Each scene takes two passes through the film engine. The optional linear negative output uses about 144 MiB per pair. Preserve the output directory per experiment because rerunning to the same directory replaces its results.
 
+### Scanner options
+
+Spectral integration remains the default. To accelerate repeated renders, add `--scanner-lut` to either scan command. This approximates the dye-to-scanner integral and preserves the grain seed and spatial calculations. The table has a setup cost. When using the Python API, build it once with `table = ScannerLUT(profile)` from engine and pass `scanner_lut=table` to render.
+
+```sh
+python run.py scan public_5219.npz input.npy negative.npy --scanner-lut
+python develop.py frame17-UPS02735.ARW output --scanner-lut
+```
+
+The Sony development command applies the table to the public profile and records the method in settings.json. The original profile and viewer calibration remain exact. Consult the [preview benchmark](../research/performance/physicsnemo/) for error, timing and domain limits.
+
+For a separate repeat-scan experiment run `python scan_qc.py --synthetic --backend numpy results/scanner`. The [PhysicsNeMo setup](../research/validation/scanner/#use-it) enables the NVIDIA power-spectrum backend and the experimental Fourier model. The ordinary renderer and NumPy analysis require only requirements.txt.
+
 ### Direct scan API
 
 ```python

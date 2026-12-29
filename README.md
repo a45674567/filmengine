@@ -17,6 +17,13 @@
 
 **Next decision** — verify one normal ECN-2 pair and measure scanner repeatability before funding further physical complexity. The [source register](validation/README.md#which-files-are-worth-acquiring) identifies which public material can answer each question.
 
+## PhysicsNeMo experiments
+
+- [Scanner repeatability](research/validation/scanner/) uses NVIDIA PhysicsNeMo to measure the spatial power of noise in repeated scans. The synthetic test recovered scanner RMS within 0.41% and between-frame variance within 0.13%. Real repeat scans remain the M1 dependency.
+- [Preview benchmark](research/performance/physicsnemo/) compares a trained Fourier Neural Operator and a scanner lookup table against the exact negative model. The operator exceeded the provisional density tolerance on all three Sony scenes. The optional `--scanner-lut` path reduced the total measured render time from 32.41 to 22.17 seconds across those scenes. The exact spectral calculation remains the default.
+
+See [engine options](film5219/README.md#scanner-options) for commands. The standard renderer has no PyTorch dependency.
+
 ## System architecture
 
 ```mermaid

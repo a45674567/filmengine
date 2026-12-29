@@ -53,3 +53,7 @@ python nemo_preview.py predict ../research/performance/physicsnemo/weights.npz p
 ```
 
 The source digitizations and derived profile retain their [attribution and licensing](../../../film5219/README.md#public-inputs-and-integration-decisions). The checkpoint is derived from the synthetic response of that profile and is supplied under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The photo-derived benchmark measurements credit DhaliwalX and are supplied under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The source photos stay outside the repository. The unmodified PhysicsNeMo package is an optional Apache-2.0 dependency.
+
+## End-to-end RAW check
+
+The single-file Sony command also processed the Barn ARW at seed 5219 with the lookup table enabled. The direct RAW view and the original synthetic model output were pixel-identical to the archived controls. Compared with the earlier exact public 5219 PNG, the lookup-table view changed 1.22% of pixels in at least one channel. The maximum absolute difference was one 8-bit code and the mean absolute channel difference was 0.00409 codes. This is one display check under the fixed comparison viewer.

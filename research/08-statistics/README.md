@@ -11,3 +11,5 @@ On the Válvula background, diagonal detail standard deviations in delivered 10-
 ## Next experiment
 
 Acquire independent exposures of the same uniform patch plus repeat scans of each frame. Estimate scanner variation from registered same-frame differences. Compare independent frames at matched density, then estimate the 3 × 3 cross-power matrix by frequency. Check positive semidefiniteness, all channel pairs and dependence on aperture. Test the model on separate rolls before fitting microscopic parameters. See [numerical sampling checks](../01-grain/) and the [capture plan](../validation/).
+
+The [repeat-scan tool](../validation/scanner/) implements the per-channel part of this experiment with PhysicsNeMo and NumPy. The synthetic recovery check is complete. Physical samples and cross-channel estimates remain open.

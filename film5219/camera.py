@@ -14,6 +14,7 @@ def load(path,frame=None):
             path=io.BytesIO(z.read(name))
     else:
         name=str(path)
+        path=name  # rawpy expects a filename string for single-file inputs.
     with rawpy.imread(path) as r:
         if (r.color_desc!=b'RGBG' or not np.array_equal(r.raw_pattern,[[0,1],[3,2]])
                 or r.raw_image_visible.shape!=(4688,7028)

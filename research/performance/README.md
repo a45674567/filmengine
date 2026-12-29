@@ -7,3 +7,5 @@ The [archived CPU test](../../validation/benchmark.py) rendered a 3840 × 2160 s
 Run `cd validation && OPENBLAS_NUM_THREADS=1 python benchmark.py`. RAW decoding and display conversion are excluded. Treat the current public profile as a separate workload.
 
 For the next benchmark, freeze a single profile, input set and output target. Time decoding, exposure, blur, density, noise, scanner and viewer separately. Compare FP64 reference, production and interactive output on the same scenes. Report backend, precision, warm-up, sample count, median, p95, memory and numerical deviations. Verify borders and seed behavior before making a GPU claim.
+
+See the [PhysicsNeMo comparison](physicsnemo/) for an executed test of the current public profile on Sony RAW sources, with model weights, timing and per-patch density errors.

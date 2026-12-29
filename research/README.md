@@ -18,3 +18,5 @@ Each folder records the current decision, evidence, limitations and next experim
 | [Performance](performance/) | Can we simplify the model without losing fidelity? | Timed CPU baseline |
 
 For a new result, record its inputs and rights, exact command, parameter settings and seed, unit of analysis, uncertainty, baseline, result, limitations and the next decision. Keep all views of one capture together when defining a holdout.
+
+[PhysicsNeMo benchmark and optional fast scan](performance/physicsnemo/) · [Repeat-scan analysis](validation/scanner/)
