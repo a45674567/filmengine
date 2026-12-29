@@ -131,7 +131,55 @@ def chart_noise(absolute,profile,seed):
         z[...,i]*=np.interp(absolute[...,i],d,s)/scale
     return z
 
-def render(data,profile,seed=0,grain=True,ev=0.):
+def _scanner_parameters(profile):
+    nm = profile.get('wavelength_nm', NM)
+    scanner = profile['scanner'].copy()
+    if (scanner.shape != (len(nm), 3) or not np.isfinite(scanner).all()
+            or (scanner < 0).any() or (scanner.sum(0) <= 0).any()):
+        raise ValueError('Scanner responses must be finite, nonnegative with nonzero sums')
+    scanner[[0, -1]] *= .5
+    return profile.get('base', BASE), profile.get('dye_basis', DYES), scanner/scanner.sum(0)
+
+
+def _integrate(dyes, base, basis, scanner):
+    out = np.empty_like(dyes)
+    for i in range(0, len(out), 32):
+        density = base + dyes[i:i+32] @ basis.T
+        transmission = 10**(-np.maximum(density, 0))
+        out[i:i+32] = transmission @ scanner
+    return out
+
+
+class ScannerLUT:
+    """Approximate only the dye-to-scan integral with trilinear density interpolation."""
+    def __init__(self, profile, size=65):
+        if not isinstance(size, int) or not 2 <= size <= 129:
+            raise ValueError('Use an integer table size between 2 and 129')
+        self.params = tuple(x.copy() for x in _scanner_parameters(profile))
+        # Include headroom for the public profile's stochastic dye excursions.
+        self.low, self.high = -.5, 3.
+        axis = np.linspace(self.low, self.high, size)
+        samples = np.stack(np.meshgrid(axis, axis, axis, indexing='ij'), -1)
+        scan = _integrate(samples.reshape(-1, size, 3), *self.params)
+        self.table = -np.log10(scan.reshape(samples.shape))
+
+    def evaluate(self, dyes, params):
+        from scipy.ndimage import map_coordinates
+        if not all(np.array_equal(a, b) for a, b in zip(params, self.params)):
+            raise ValueError('Scanner LUT was built for different spectral data')
+        scale = (len(self.table)-1) / (self.high-self.low)
+        coords = np.moveaxis((dyes-self.low)*scale, -1, 0)
+        result = np.empty_like(dyes)
+        for j in range(3):
+            result[..., j] = 10**(-map_coordinates(self.table[..., j], coords,
+                                                   order=1, mode='nearest'))
+        outside = ((dyes < self.low) | (dyes > self.high)).any(-1)
+        if outside.any():
+            result[outside] = _integrate(dyes[outside], *params)
+        return result
+
+
+def render(data,profile,seed=0,grain=True,ev=0.,*,scanner_lut=None):
     """Relative film-layer exposures, or spectral samples spanning 400–700 nm.
     Both versions accept 31 samples. The public profile also accepts 61.
     Return linear scanner transmission, without a positive viewing transform.
@@ -165,18 +213,8 @@ def render(data,profile,seed=0,grain=True,ev=0.):
     dyes=net@profile['mix']
     if not chart or not grain:
         np.maximum(dyes,0,out=dyes)
-    scanner=profile['scanner'].copy()
-    scanner[[0,-1]]*=.5
-    if scanner.shape!=(len(nm),3) or (scanner<0).any() or (scanner.sum(0)<=0).any():
-        raise ValueError('Scanner responses must be nonnegative with nonzero sums')
-    scanner=scanner/scanner.sum(0)
-    out=np.empty_like(dyes)
-    base=profile.get('base',BASE)
-    basis=profile.get('dye_basis',DYES)
-    for i in range(0,len(out),32):
-        density=base+dyes[i:i+32]@basis.T
-        transmission=10**(-np.maximum(density,0))
-        out[i:i+32]=transmission@scanner
+    params = _scanner_parameters(profile)
+    out = _integrate(dyes, *params) if scanner_lut is None else scanner_lut.evaluate(dyes, params)
     sigma=float(profile['scanner_sigma_um'])/pitch
     out=gaussian_filter(out,(sigma,sigma,0))
     return scanner_grain(out,profile,seed) if grain and not chart else out

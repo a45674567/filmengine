@@ -2,7 +2,7 @@
 import argparse
 import numpy as np
 from demo import calibrate
-from engine import render
+from engine import render, ScannerLUT
 
 cli=argparse.ArgumentParser(description=__doc__)
 cmd=cli.add_subparsers(dest='cmd',required=True)
@@ -16,6 +16,8 @@ scan.add_argument('output')
 scan.add_argument('--seed',type=int,default=0)
 scan.add_argument('--ev',type=float,default=0.)
 scan.add_argument('--clean',action='store_true')
+scan.add_argument('--scanner-lut', action='store_true',
+                  help='Use an approximate 65 cubed dye-to-scanner table')
 if __name__=='__main__':
     args=cli.parse_args()
     if args.cmd=='fit':
@@ -24,5 +26,8 @@ if __name__=='__main__':
     else:
         with np.load(args.profile,allow_pickle=False) as p:
             print(p['generation'],p['provenance'])
-            np.save(args.output,render(np.load(args.input,allow_pickle=False),dict(p),
-                                       args.seed,not args.clean,args.ev))
+            profile = dict(p)
+            lut = ScannerLUT(profile) if args.scanner_lut else None
+            data = np.load(args.input, allow_pickle=False)
+            np.save(args.output, render(data, profile, args.seed, not args.clean,
+                                        args.ev, scanner_lut=lut))

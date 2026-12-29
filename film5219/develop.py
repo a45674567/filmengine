@@ -3,7 +3,7 @@ import argparse, json
 from pathlib import Path
 import numpy as np
 from camera import ROOT,SCENES,load,prepare,projection,display
-from engine import render
+from engine import render, ScannerLUT
 
 def profiles():
     return {key:dict(np.load(ROOT/file)) for key,file in
@@ -67,7 +67,7 @@ def gamut(x):
     w=np.minimum(np.minimum(low,high),1.)
     return (x-lum[...,None])*w[...,None]+lum[...,None]
 
-def develop(path,out,frame=None,kelvin=5500,ev=0.,seed=5219,grain=True,negatives=False):
+def develop(path,out,frame=None,kelvin=5500,ev=0.,seed=5219,grain=True,negatives=False,*,scanner_lut=False):
     from PIL import Image
     rgb,mask,inv,name=load(path,frame)
     out=Path(out)
@@ -88,7 +88,9 @@ def develop(path,out,frame=None,kelvin=5500,ev=0.,seed=5219,grain=True,negatives
     stats['public_neutral_curve']={name:a.tolist() for name,a in
         zip(['weights','level','log_offset'],v[3]['public'])}
     for key,p in ps.items():
-        scan=render(layers,p,seed,grain)
+        table = ScannerLUT(p) if scanner_lut and key == 'public' else None
+        stats[key+'_scanner'] = 'density LUT 65' if table is not None else 'spectral integral'
+        scan=render(layers,p,seed,grain,scanner_lut=table)
         if not np.isfinite(scan).all():raise ValueError('Non-finite scan')
         if negatives: np.save(out/(key+'_negative.npy'),scan.astype('f'))
         if key=='public':
@@ -118,6 +120,9 @@ if __name__=='__main__':
     cli.add_argument('--seed',type=int,default=5219)
     cli.add_argument('--clean',action='store_true')
     cli.add_argument('--negatives',action='store_true',help='also save linear negative .npy files')
+    cli.add_argument('--scanner-lut',action='store_true',
+                     help='Approximate the public scanner integral using a 65-cubed table')
     opts=cli.parse_args()
     for i,frame in enumerate(SCENES if opts.input.suffix.lower()=='.zip' else [None]):
-        develop(opts.input,opts.output/frame if frame else opts.output,frame,opts.kelvin,opts.ev,opts.seed+i,not opts.clean,opts.negatives)
+        develop(opts.input,opts.output/frame if frame else opts.output,frame,opts.kelvin,opts.ev,opts.seed+i,not opts.clean,opts.negatives,
+                scanner_lut=opts.scanner_lut)
