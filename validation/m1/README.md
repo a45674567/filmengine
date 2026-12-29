@@ -50,3 +50,14 @@ If the unchanged Gold ZIP is already present elsewhere, omit `gold` from the dow
 ## Verify the report
 
 Run `python verify.py` here to check the published records offline. Use `python verify.py --replay results/numpy` to compare all five repeat tables after a new run. The verifier requires NumPy only. With Matplotlib 3.10.8 installed, `python plot.py` redraws the [repeatability figure](../../research/validation/scanner/public/repeatability.png) from the published data.
+
+## Reproduce the [film sequence controls](../../research/validation/motion/)
+
+Use the M1 Python environment above plus FFmpeg and ffprobe on PATH (tested with FFmpeg 7.1.5). The motion files have a [separate manifest](motion.json). Run from this directory. The 16 mm comparison downloads 1.97 GB under the [source license](https://freefilmgrain.org/license/). Files stay in the ignored cache.
+
+```sh
+python motion.py --fetch plate_hd plate_4k
+python plate.py results/plate
+```
+
+Omit `--fetch` to verify the cache offline. Analysis checks byte lengths, digests and decoded stream formats before use.
