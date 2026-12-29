@@ -1,0 +1,4 @@
+group,source,reference,width,height,native_px_per_work_px,train,held,train_cells,held_cells,inliers,median_px,p95_px,within_2px,status
+holdaway,PhotoWarehouse-5-dollar-scan.JPG,DSLR,1280,1920,2.778125,1174,1079,7,7,1148,0.3914035822486825,1.415978606475908,1054,measured
+holdaway,WPS-15-dollar-scan.JPG,DSLR,1280,1920,2.778125,1154,1053,7,8,1143,0.40129944920874067,1.339002341557281,1034,measured
+perkins,Sprintscan,PhotoCD,316,353,1.0,80,56,6,5,79,0.35019799680901076,1.4953424685530248,53,measured

@@ -1,0 +1,3 @@
+group,source,reference,width,height,native_px_per_work_px,train,held,train_cells,held_cells,inliers,median_px,p95_px,within_2px,status
+valvula,alexa-prores00086793,5219-scanity00086552,1920,1080,1.0,219,182,6,6,193,0.501095033507283,112.8300192968195,152,measured
+valvula,epic-3-100087051,5219-scanity00086552,1920,1080,1.0,118,106,7,7,91,0.9192793813312528,464.90853150719784,74,measured

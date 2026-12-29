@@ -33,3 +33,16 @@ python repeats.py results/numpy
 ```
 
 For the published spectra, install the [optional PhysicsNeMo environment](../../research/validation/scanner/#use-it) as well and run `python repeats.py --backend physicsnemo results/nemo`. There is no resizing or tone correction. A separate repeat-only estimator avoids inventing dark frames, references or independent exposures.
+
+## Reproduce the [registration checks](../../research/validation/registration/)
+
+Run `python register.py results/registration` here for the two photographic controls. Run `python -m unittest test_m1` for geometric failure cases. The following optional extension uses the [existing input manifest](../manifest.json) and upstream licenses. From the parent `validation` directory run these commands.
+
+```sh
+python -m pip install rawpy==0.28.0
+python data.py cml gold
+python m1/register.py m1/results/registration --cml --gold cache/gold.zip
+python m1/chart.py m1/results/registration
+```
+
+If the unchanged Gold ZIP is already present elsewhere, omit `gold` from the download and pass the existing path to `--gold`. The color checks reuse the 10-bit DPX reader. Only the registration previews are contrast enhanced.

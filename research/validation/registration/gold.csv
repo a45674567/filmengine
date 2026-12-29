@@ -1,0 +1,7 @@
+group,source,reference,width,height,native_px_per_work_px,train,held,train_cells,held_cells,inliers,median_px,p95_px,within_2px,status
+gold_original,UPS02715,frame13-green,1920,1281,1.8302083333333334,18,22,4,8,6,,,,insufficient
+gold_flipped,UPS02715,frame13-green,1920,1281,1.8302083333333334,476,543,7,7,265,1.5169200242139127,21.56991488498547,299,measured
+gold_original,UPS02735,frame17-green,1920,1281,1.8302083333333334,5,11,3,4,0,,,,insufficient
+gold_flipped,UPS02735,frame17-green,1920,1281,1.8302083333333334,147,161,7,7,49,11.497867111950528,55.0144786736766,14,measured
+gold_original,UPS02736,frame18-green,1920,1281,1.8302083333333334,5,6,4,4,0,,,,insufficient
+gold_flipped,UPS02736,frame18-green,1920,1281,1.8302083333333334,33,21,3,3,12,18.58921460893303,41.93974689825232,2,measured
