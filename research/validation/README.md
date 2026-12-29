@@ -17,3 +17,5 @@
 7. **Decide.** Promote a change only if its advantage clears measurement variation and the predeclared practical threshold. Keep the cheaper baseline for unresolved differences. Archive exclusions, failed runs and frozen configurations alongside successful comparisons.
 
 A minimum-cost session can qualify one static pair and a repeated wedge. A full lab study adds measured spectra, scanner response, multiple batches, a 48 µm microdensitometer and independently characterized lens and print paths.
+
+The [repeat-scan analysis](scanner/) accepts registered dark, reference and flat stacks and estimates separate scanner and film variation. Its current validation uses synthetic data.

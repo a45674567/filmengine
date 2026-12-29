@@ -1,0 +1,4 @@
+-r requirements.txt
+torch==2.13.0
+torchvision==0.28.0
+nvidia-physicsnemo==2.3.0
