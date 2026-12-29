@@ -2,7 +2,11 @@
 
 [Capture plan](../) · [Analysis](../../../film5219/scan_qc.py) · [Levels](levels.csv) · [Spectra](spectra.csv)
 
-## What the check establishes
+## Real repeat acquisitions
+
+See the [public control study](public/) for geometry, brightness drift, spatial spectra and covariance on three physical targets. It uses native TIFF counts. The calibrated density estimator below still needs a matched 5219 acquisition.
+
+## What the synthetic check establishes
 
 Using the public 5219 profile, we simulated eight independent negatives at each of −4, 0 and +3 EV. Each negative has three rescans of the same 64 × 64 patch at 8 µm pitch. The experiment adds spatially independent Gaussian read variation in density space with RGB standard deviations of 0.001, 0.0015 and 0.002 D. It also simulates fixed pixel gain and offset, dark readings and a flat reference.
 

@@ -13,13 +13,13 @@
 | [Camera](research/03-camera/) | A 3 × 3 matrix reduced mean simulated skin error from 0.164 to 0.106 EV at 3200 K. | Sony sensitivity data and simulated spectra. |
 | [Negative](research/04-negative/) | The fitted neutral spectrum has 0.00556 D RMS residual. | Only a single midscale neutral constrains dye scales. |
 | [Viewing](research/07-viewing/) | The pink highlight cast fell from 12.55 to under 0.011 codes of peak channel spread on the 3200 K neutral ramp. | Tests the viewer on neutral inputs. |
-| [Physical validation](research/validation/) | Two public comparisons include real 5219. | Graded DPX files cannot establish linear negative accuracy. |
+| [Milestone 1](research/validation/) | [Five rescanned targets](validation/m1/) exercised alignment and repeatability. Median error on the separate [5219 chart](research/validation/registration/) was 0.43–0.44 px. | No verified same-device 5219 repeats with paired native RAW and linear references. |
 
 **Next decision** — verify one normal ECN-2 pair and measure scanner repeatability before funding further physical complexity. The [source register](validation/README.md#which-files-are-worth-acquiring) identifies which public material can answer each question.
 
 ## PhysicsNeMo experiments
 
-- [Scanner repeatability](research/validation/scanner/) uses NVIDIA PhysicsNeMo to measure the spatial power of noise in repeated scans. The synthetic test recovered scanner RMS within 0.41% and between-frame variance within 0.13%. Real repeat scans remain the M1 dependency.
+- [Scanner repeatability](research/validation/scanner/) uses NVIDIA PhysicsNeMo to measure the spatial power of noise in repeated scans. The synthetic test recovered scanner RMS within 0.41% and between-frame variance within 0.13%. In [11 physical dosimetry scans](research/validation/scanner/public/), brightness drift reached 371 counts even where spatial RMS was only 76 counts. The 5219 scanner still needs its own measurements.
 - [Preview benchmark](research/performance/physicsnemo/) compares a trained Fourier Neural Operator and a scanner lookup table against the exact negative model. The operator exceeded the provisional density tolerance on all three Sony scenes. The optional `--scanner-lut` path reduced the total measured render time from 32.41 to 22.17 seconds across those scenes. The exact spectral calculation remains the default.
 
 See [engine options](film5219/README.md#scanner-options) for commands. The standard renderer has no PyTorch dependency.
@@ -49,7 +49,7 @@ The schedule begins when capture access is available. Weeks describe a proposed 
 | Stage | Status | Deliverable | Advance when |
 |---|---|---|---|
 | M0 · Reference | CPU passed | [FP64 grain and covariance checks](research/01-grain/) | The CPU reference is ready. Repeat the tests on any new GPU backend. |
-| M1 · Weeks 1–2 | Needs captures | [Paired frames and characterized scanner](research/validation/) | Frame IDs, exposure, transfer, alignment and repeatability survive an acquisition audit. |
+| M1 · Weeks 1–2 | Partial | [Registration and scanner controls](research/validation/) | Qualify one synchronized RAW and 5219 pair, verify exposure and transfer, then repeat scans on the same instrument. |
 | M2 · Weeks 3–4 | Prototype | [Camera projection](research/03-camera/) and [deterministic negative](research/04-negative/) | Beat matrix plus curves and LUT baselines on held-out density beyond measurement uncertainty. |
 | M3 · Weeks 5–6 | Simulated | [Grain statistics](research/08-statistics/) | Match aperture RMS, cross-channel spectra and independent flats after separating scanner noise. |
 | M4 · Weeks 7–8 | Chart fit | [Halation and adjacency](research/02-optics/) | Predict unseen radial energy and edge profiles across field position and contrast. |

@@ -14,7 +14,7 @@ Each folder records the current decision, evidence, limitations and next experim
 | [06 · Reciprocity](06-reciprocity/) | When does duration matter? | Proposed exposure study |
 | [07 · Viewing](07-viewing/) | Which colors come from inversion and printing? | Neutral ramps, regions and print plan |
 | [08 · Grain calibration](08-statistics/) | Which statistics transfer between scanners? | Simulated aperture checks and real DPX diagnostics |
-| [Capture and validation](validation/) | Will the model predict a blind roll? | Acquisition survey and pilot protocol |
+| [Capture and validation](validation/) | Will the model predict a blind roll? | [Physical repeat controls](validation/scanner/public/), [registration](validation/registration/) and pilot protocol |
 | [Performance](performance/) | Can we simplify the model without losing fidelity? | Timed CPU baseline |
 
 For a new result, record its inputs and rights, exact command, parameter settings and seed, unit of analysis, uncertainty, baseline, result, limitations and the next decision. Keep all views of one capture together when defining a holdout.

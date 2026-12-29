@@ -46,3 +46,7 @@ python m1/chart.py m1/results/registration
 ```
 
 If the unchanged Gold ZIP is already present elsewhere, omit `gold` from the download and pass the existing path to `--gold`. The color checks reuse the 10-bit DPX reader. Only the registration previews are contrast enhanced.
+
+## Verify the report
+
+Run `python verify.py` here to check the published records offline. Use `python verify.py --replay results/numpy` to compare all five repeat tables after a new run. The verifier requires NumPy only. With Matplotlib 3.10.8 installed, `python plot.py` redraws the [repeatability figure](../../research/validation/scanner/public/repeatability.png) from the published data.

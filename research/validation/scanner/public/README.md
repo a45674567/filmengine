@@ -10,6 +10,8 @@ Eleven real TIFFs support a test of the measurement method. Their transfer curve
 | A | 4 | 3 | 74.12–83.57 | 10.96–27.45 |
 | B | 4 | 3 | 74.36–84.11 | 172.78–370.90 |
 
+![Spatial repeatability is similar across the three groups, while B has much larger changes in scan means.](repeatability.png)
+
 Ranges span all row and channel combinations within a group. [Group B, green, y=125](offsets.csv) shifted by 370.90 DN between passes 003 and 005. Its [spatial RMS](levels.csv) was 76.31 DN. Keep both measurements in future capture reports. The last scan accounts for most of this change. The files cannot distinguish electronic gain, processing, illumination and film changes. Keep that pass in the analysis.
 
 ## Acquisition and measurement

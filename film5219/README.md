@@ -39,6 +39,8 @@ python develop.py frame17-UPS02735.ARW output --scanner-lut
 
 The Sony development command applies the table to the public profile and records the method in settings.json. The original profile and viewer calibration remain exact. Consult the [preview benchmark](../research/performance/physicsnemo/) for error, timing and domain limits.
 
+For physical TIFF series with unknown transfer, [repeat_qc.py](repeat_qc.py) estimates native-code spatial covariance and spectra alongside pass offsets. See the [public acquisition checks](../validation/m1/) for the required input layout and screening.
+
 For a separate repeat-scan experiment run `python scan_qc.py --synthetic --backend numpy results/scanner`. The [PhysicsNeMo setup](../research/validation/scanner/#use-it) enables the NVIDIA power-spectrum backend and the experimental Fourier model. The ordinary renderer and NumPy analysis require only requirements.txt.
 
 ### Direct scan API
