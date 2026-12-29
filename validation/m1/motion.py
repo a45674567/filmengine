@@ -41,8 +41,8 @@ def clip(key, fetch=False):
     return dest
 
 
-def luma(key, box, start, count):
-    """Extract decoded Y' plane values on a 10-bit scale, without converting to RGB."""
+def decode(key, box, start, count, y_only=True):
+    """Extract Y′ or planar Y′CbCr samples on a 10-bit scale."""
     path = clip(key)
     fields = ['codec_name', 'pix_fmt', 'width', 'height', 'r_frame_rate']
     info = json.loads(subprocess.check_output([
@@ -54,14 +54,19 @@ def luma(key, box, start, count):
     if (min(w, h, count) <= 0 or min(x, y, start) < 0 or
             x+w > info['width'] or y+h > info['height']):
         raise ValueError('Invalid video selection')
-    filters = f'trim=start_frame={start}:end_frame={start+count},crop={w}:{h}:{x}:{y},extractplanes=y'
+    filters = f'trim=start_frame={start}:end_frame={start+count},crop={w}:{h}:{x}:{y}'
+    if y_only:
+        filters += ',extractplanes=y'
+    elif info['pix_fmt'] != 'yuv444p10le':
+        raise ValueError('Planar color extraction requires 10-bit 4:4:4')
     raw = subprocess.check_output([
         'ffmpeg', '-nostdin', '-v', 'error', '-xerror', '-threads', '3', '-i', str(path),
         '-map', '0:v:0', '-vf', filters, '-frames:v', str(count), '-fps_mode', 'passthrough',
         '-f', 'rawvideo', '-'])
-    if len(raw) != count*w*h*2:
+    shape = (count, h, w) if y_only else (count, 3, h, w)
+    if len(raw) != np.prod(shape)*2:
         raise ValueError('Incomplete frame sequence')
-    return np.frombuffer(raw, '<u2').reshape(count, h, w).astype('f') / (
+    return np.frombuffer(raw, '<u2').reshape(shape).astype('f') / (
         4 if info['pix_fmt'] == 'yuv444p12le' else 1)
 
 

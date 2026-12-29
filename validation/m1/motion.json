@@ -4,13 +4,38 @@
     "url": "https://freefilmgrain.org/dl/1080p/freefilmgrain-16mm-500t-1080p.mov",
     "bytes": 349708490,
     "sha256": "13c8ef023d4db148d25774d17ea74a783426e65f6fc071f25b044610a770e51f",
-    "format": ["prores", "yuv444p12le", 1920, 1080, "24000/1001"]
+    "format": [
+      "prores",
+      "yuv444p12le",
+      1920,
+      1080,
+      "24000/1001"
+    ]
   },
   "plate_4k": {
     "name": "freefilmgrain-16mm-500t-4k.mov",
     "url": "https://freefilmgrain.org/dl/4k/freefilmgrain-16mm-500t-4k.mov",
     "bytes": 1618441421,
     "sha256": "acd2def08811504e3fd65e38a3e7581822ee9daaffc3bc16ab5c77caa113e8c4",
-    "format": ["prores", "yuv444p12le", 4096, 2304, "24000/1001"]
+    "format": [
+      "prores",
+      "yuv444p12le",
+      4096,
+      2304,
+      "24000/1001"
+    ]
+  },
+  "valvula": {
+    "name": "valvulafilms_demo2013.mxf",
+    "url": "https://www.cinematography.net/Valvula/valvulafilms_demo2013.mxf",
+    "bytes": 518586368,
+    "sha256": "6f6c3a421b9b334b4b0791dac956e857b7c1b22d45b13a329aec968d1cc77c69",
+    "format": [
+      "dnxhd",
+      "yuv444p10le",
+      1920,
+      1080,
+      "24/1"
+    ]
   }
 }

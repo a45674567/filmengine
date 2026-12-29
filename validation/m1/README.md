@@ -61,3 +61,19 @@ python plate.py results/plate
 ```
 
 Omit `--fetch` to verify the cache offline. Analysis checks byte lengths, digests and decoded stream formats before use.
+
+### Consecutive Kodak 5219 exposures
+
+The [CML sequence](../../research/validation/motion/#a-six-second-5219-chart-take) uses a separate 519 MB MXF and the original three CML DPX files. The public reel is truncated beyond the measured window. Its hash pins that exact copy. If the host replaces it, verify the slate, timecode and frame correspondence before updating the manifest. Use the [CML page](https://www.cinematography.net/Valvula/valvula.html) for attribution. The repository excludes all video and DPX media.
+
+From the parent `validation` directory run the following. Skip `data.py cml` if the three Válvula DPX files are already cached. For an optional PhysicsNeMo replay use the [scanner environment](../../research/validation/scanner/#use-it) plus the M1 requirements and append `--backend physicsnemo` to the valvula.py command.
+
+```sh
+python data.py cml
+python m1/motion.py --fetch valvula
+python m1/valvula.py m1/results/motion
+python m1/plate.py m1/results/motion
+python m1/verify_motion.py --replay m1/results/motion
+```
+
+The last two commands compare both studies and require the two plate files described above. To verify published records offline without any footage run `python m1/verify_motion.py`. The optional test suite runs from `validation/m1` with `python -m unittest test_motion test_m1`.

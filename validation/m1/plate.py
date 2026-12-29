@@ -4,7 +4,7 @@ from pathlib import Path
 
 import cv2 as cv
 import numpy as np
-from motion import luma, save, unit_vectors
+from motion import decode, save, unit_vectors
 
 
 def identify(reference, candidates):
@@ -18,8 +18,8 @@ def identify(reference, candidates):
 
 def run(output):
     cv.setNumThreads(1)
-    hd = luma('plate_hd', (840, 420, 240, 240), 0, 240)
-    native = luma('plate_4k', (1792, 896, 512, 512), 0, 240)
+    hd = decode('plate_hd', (840, 420, 240, 240), 0, 240)
+    native = decode('plate_4k', (1792, 896, 512, 512), 0, 240)
     reduced = np.stack([cv.resize(p, (240, 240), interpolation=cv.INTER_AREA) for p in native])
     best, matched, wrong = identify(hd, reduced)
     save(output, 'delivery', [
