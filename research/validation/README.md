@@ -4,11 +4,14 @@
 
 ## Milestone 1 decision
 
-**Partial.** The public data exercise the measurement code and establish local chart geometry. They do not support fitting a 5219 scanner profile. No rendering defaults changed.
+**Partial.** The public data now establish the process and scan path for one 5219 take, local chart geometry and variation across neighboring exposures. The delivered HD grade cannot support a physical 5219 scanner fit. Rendering defaults remain unchanged.
 
 | Requirement | Evidence and limit |
 |---|---|
 | File identity and grouping | [16 pinned files from three sources](../../validation/m1/). The authors identify two photographic negatives. Dosepy grouping is inferred from naming and geometry. No eligible 5219 repeat group. |
+| Stock and process | The [Válvula slate](motion/) documents normal ECN-2, 5219, 24 fps, 180° shutter, T5.6 and a Scanity 4K scan. The transfer into the delivered HD grade is not calibrated. |
+| Consecutive film frames | [144 frames](motion/geometry.csv) of the same chart. DPX 086552 matches frame 152. A frozen five-neutral fit helped Epic and hurt Alexa on all 143 remaining frames. These are separate exposures in one shot. |
+| Duplicate delivery control | [Two 16 mm 500T deliveries](motion/delivery.csv) match frame for frame despite different texture amplitude. Count them as one take. |
 | Quantified alignment | [Three cross-device pairs](registration/) had median errors of 0.35–0.40 working pixels. On the separate real 5219 chart, 12 held centers per camera had p95 below one pixel. Restrict those comparisons to chart regions. |
 | Scanner repeatability | [11 radiochromic scans](scanner/public/) exercised drift, spatial RMS, spectra and RGB covariance. The last B pass showed a large level change. Log means before removing DC. No 5219 noise parameters follow from this control. |
 | Synchronized native RAW and physical 5219 | Open. The [Gold RAW control](registration/gold.csv) required mirroring and has substantial remaining geometric error. CML distributes processed pictures. Require matching frame IDs, timing, exposure, stock, backing, process and scanner logs. |

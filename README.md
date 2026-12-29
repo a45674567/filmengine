@@ -13,7 +13,7 @@
 | [Camera](research/03-camera/) | A 3 × 3 matrix reduced mean simulated skin error from 0.164 to 0.106 EV at 3200 K. | Sony sensitivity data and simulated spectra. |
 | [Negative](research/04-negative/) | The fitted neutral spectrum has 0.00556 D RMS residual. | Only a single midscale neutral constrains dye scales. |
 | [Viewing](research/07-viewing/) | The pink highlight cast fell from 12.55 to under 0.011 codes of peak channel spread on the 3200 K neutral ramp. | Tests the viewer on neutral inputs. |
-| [Milestone 1](research/validation/) | [Five rescanned targets](validation/m1/) exercised alignment and repeatability. Median error on the separate [5219 chart](research/validation/registration/) was 0.43–0.44 px. | No verified same-device 5219 repeats with paired native RAW and linear references. |
+| [Milestone 1](research/validation/) | [144 consecutive 5219 frames](research/validation/motion/) confirm the direction of the single-frame color result within one normal ECN-2 take. [Five rescanned targets](validation/m1/) exercise alignment and repeatability. | No verified same-device 5219 repeats with paired native RAW and linear references. |
 
 **Next decision** — verify one normal ECN-2 pair and measure scanner repeatability before funding further physical complexity. The [source register](validation/README.md#which-files-are-worth-acquiring) identifies which public material can answer each question.
 
@@ -49,7 +49,7 @@ The schedule begins when capture access is available. Weeks describe a proposed 
 | Stage | Status | Deliverable | Advance when |
 |---|---|---|---|
 | M0 · Reference | CPU passed | [FP64 grain and covariance checks](research/01-grain/) | The CPU reference is ready. Repeat the tests on any new GPU backend. |
-| M1 · Weeks 1–2 | Partial | [Registration and scanner controls](research/validation/) | Qualify one synchronized RAW and 5219 pair, verify exposure and transfer, then repeat scans on the same instrument. |
+| M1 · Weeks 1–2 | Partial | [Chart sequence, registration and scanner controls](research/validation/) | Qualify one synchronized RAW and 5219 pair, verify exposure and transfer, then repeat scans on the same instrument. |
 | M2 · Weeks 3–4 | Prototype | [Camera projection](research/03-camera/) and [deterministic negative](research/04-negative/) | Beat matrix plus curves and LUT baselines on held-out density beyond measurement uncertainty. |
 | M3 · Weeks 5–6 | Simulated | [Grain statistics](research/08-statistics/) | Match aperture RMS, cross-channel spectra and independent flats after separating scanner noise. |
 | M4 · Weeks 7–8 | Chart fit | [Halation and adjacency](research/02-optics/) | Predict unseen radial energy and edge profiles across field position and contrast. |

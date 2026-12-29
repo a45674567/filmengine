@@ -13,6 +13,8 @@
 
 Mean absolute differences cover RGB on 18 colored patches in 10-bit code units. Changes use unrounded values. Negative changes favor the correction. [Frame scores](scores.csv) include six consecutive one-second blocks for inspecting time dependence. The 143 frames are correlated observations from one take. The source cameras recorded different performances.
 
+![Mean absolute RGB error increased for Alexa and decreased for Epic across the evaluation window.](change.png)
+
 ### What the source establishes
 
 [Daniel Henríquez Ilic's 2013 Válvula demo hosted by CML](https://www.cinematography.net/Valvula/valvula.html) includes a [public MXF](https://www.cinematography.net/Valvula/valvulafilms_demo2013.mxf). The slate at zero-based frame 55 identifies an Arri 435 ES, Kodak Vision3 500T 5219, normal ECN-2, a Scanity 4K 16-bit RGB TIFF scan, Carl Zeiss MkII 35 mm, T5.6, 24 fps and a 180° shutter. CML describes the Resolve grade and film-emulation LUT. The actual download is 1920 × 1080 DNxHD 4:4:4, 10-bit video-range BT.709.

@@ -2,7 +2,7 @@
 
 [Roadmap](../../) · [Capture protocol](../../research/validation/) · [File manifest](manifest.json)
 
-Five targets, 16 distinct files, three public sources. Only two targets are photographic negatives. Neither author documents 5219. Treat the photographic scans as cross-device registration controls and the dosimetry scans as within-series repeatability controls. None establishes the noise floor of a motion-picture scanner.
+The still-image audit covers five targets, 16 distinct files and three public sources. See the separate [motion study](../../research/validation/motion/) for 5219 frame-to-frame measurements. Only two targets are photographic negatives. Neither author documents 5219. Treat the photographic scans as cross-device registration controls and the dosimetry scans as within-series repeatability controls. None establishes the noise floor of a motion-picture scanner.
 
 ## Source audit
 
@@ -77,3 +77,5 @@ python m1/verify_motion.py --replay m1/results/motion
 ```
 
 The last two commands compare both studies and require the two plate files described above. To verify published records offline without any footage run `python m1/verify_motion.py`. The optional test suite runs from `validation/m1` with `python -m unittest test_motion test_m1`.
+
+Run `python plot_motion.py` from this directory with Matplotlib 3.10.8 to redraw the [chart](../../research/validation/motion/change.png) from published scores.

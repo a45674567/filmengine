@@ -6,6 +6,8 @@
 
 The [public scan audit](m1/) covers two photographic negatives scanned on different devices and three groups of likely repeated radiochromic film scans. See the [registration study](../research/validation/registration/), [repeat measurements](../research/validation/scanner/public/) and [open capture requirements](../research/validation/). Run `python m1/verify.py` for the offline record checks.
 
+The [motion study](../research/validation/motion/) adds six seconds of normal ECN-2 Kodak 5219 from the CML reel plus a separate 16 mm grain comparison. Use `python m1/verify_motion.py` for offline checks. See the [video instructions](m1/#consecutive-kodak-5219-exposures) for the optional downloads.
+
 ## Milestone 0 extension
 
 The [expanded CPU reference](m0/) tests six grain models, four densities, sampling, a sharp edge and reproducibility. Run `python m0/verify.py` from this directory. See the [decision and results](../research/01-grain/) for the independent replication. The numerical study below records the earlier fixed-radius experiment.

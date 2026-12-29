@@ -29,6 +29,8 @@ Fit the plane from 11 alternating patch centers, evaluate the other 12 without o
 
 [Recentered patch measurements](neutral.csv) use a separate slope and offset per channel from the five usable neutral patches. The [earlier six-neutral result](../../../validation/README.md) reached 33.67 and 62.78. The direction holds for both cameras after dropping the weak patch, with less benefit for Epic. This is a sensitivity check on graded frames. It says nothing about physically calibrated 5219 color error.
 
+The [six-second film sequence](../motion/) tests this five-neutral fit without refitting across the next set of measurements. It identifies the same film DPX inside the video and excludes it from scoring.
+
 ## RAW and film camera control
 
 The original [DhaliwalX Gold 200](https://github.com/DhaliwalX/gold200-dataset/releases/tag/v1.0) negatives are mirrored horizontally relative to the digital images in stored sensor orientation. All three failed the initial feature support check. Inspection identified the reversal. We retain [both runs](gold.csv), derived measurements by this project under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
