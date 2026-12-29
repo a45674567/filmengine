@@ -1,0 +1,24 @@
+# Milestone 1 · Real repeat acquisitions
+
+[Roadmap](../../) · [Capture protocol](../../research/validation/) · [File manifest](manifest.json)
+
+Five targets, 16 distinct files, three public sources. Only two targets are photographic negatives. Neither author documents 5219. Treat the photographic scans as cross-device registration controls and the dosimetry scans as within-series repeatability controls. None establishes the noise floor of a motion-picture scanner.
+
+## Source audit
+
+| Source and provenance | Material | Permitted inference |
+|---|---|---|
+| [Stephen Holdaway, 35 mm scanning](https://hackaday.io/project/162842-35mm-flim-negative-scanning) and [second lab visit](https://hackaday.io/project/162842-35mm-flim-negative-scanning/log/158406-professional-scan-comparison-part-ii) | One cat negative, DSLR, Wellington Photographic Supply Fuji SP-3000 (EXIF confirmed), Wellington Photo Warehouse (device unknown). Three full-size JPEGs. | Different framing, tone and sampling of one negative. Count the DSLR capture once. A second conversion of it is excluded. |
+| [Philip Perkins, PhotoCD vs Sprintscan](https://www.astrocruise.com/articles/film/scanner2.htm) | Same galaxy negative on Kodak PhotoCD and Polaroid Sprintscan 35 Plus, adjusted by the author. Two Figure 1 JPEGs at 35% scale. | Registration with sparse features. Figure 2 crops reuse the scans. JPEG resolution tags cannot recover film pitch. |
+| [Luis Alfonso Olivares Jimenez, Dosepy fixtures](https://github.com/LuisOlivaresJ/Dosepy/tree/77f91f872ea86b08c7b36bad26f999ee71adc4e4/tests/unit/fixtures) | Radiochromic calibration strips (002–004) and two dose maps A and B (002–005 each), 16-bit RGB TIFF, 75 dpi. | Probable rescans per [source averaging convention](https://github.com/LuisOlivaresJ/Dosepy/blob/77f91f872ea86b08c7b36bad26f999ee71adc4e4/src/Dosepy/image.py) and [tutorial](https://github.com/LuisOlivaresJ/Dosepy/blob/77f91f872ea86b08c7b36bad26f999ee71adc4e4/docs/web_documentation/film_dosimetry.ipynb). Shared prefixes and matching marks support grouping. No signed acquisition log, verified fixed settings, transfer or scanner ID. |
+
+Other leads excluded from repeat statistics
+
+- [CML Skin and Válvula](../README.md) include real 5219. Processed variants, different cameras and exposure changes do not establish independent passes of an unchanged negative.
+- [DhaliwalX Gold 200](../gold_control.py) uses separate LED channels. Switching illumination changes the measurement.
+- [Williams radiochromic films](https://github.com/ckswilliams/radiochromic-film/blob/20f1c1e28bc38ffd0c63a603c889d6b2e542698e/readme.txt) number individual film pieces. Pre/post irradiation changes the sample.
+- [Demystify Color 5219 charts](https://www.demystify-color.com/product-page/kodak-500t-5219-color-charts) are commercial. Different scanner deliveries alone would still leave within-device repeatability unknown.
+
+## Verify the sources
+
+From this directory run `python sources.py --fetch` once (56,612,165 bytes), then `python sources.py` offline. The manifest pins URLs, lengths, SHA-256 and width × height. A mismatch stops the run. Files stay in the ignored local cache. Respect each author's terms. Dosepy publishes an [MIT license](https://github.com/LuisOlivaresJ/Dosepy/blob/77f91f872ea86b08c7b36bad26f999ee71adc4e4/LICENSE). We distribute measurements and code only.

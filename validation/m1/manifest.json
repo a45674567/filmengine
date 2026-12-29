@@ -1,0 +1,162 @@
+{
+  "film20240620_002.tif": {
+    "group": "film20240620",
+    "url": "https://raw.githubusercontent.com/LuisOlivaresJ/Dosepy/77f91f872ea86b08c7b36bad26f999ee71adc4e4/tests/unit/fixtures/CAL/film20240620_002.tif",
+    "bytes": 3745748,
+    "sha256": "377d8dc7f1e57f685a249907cbc1c8a80ecdd187180858cab2fb28083f65484d",
+    "size": [
+      914,
+      682
+    ]
+  },
+  "film20240620_003.tif": {
+    "group": "film20240620",
+    "url": "https://raw.githubusercontent.com/LuisOlivaresJ/Dosepy/77f91f872ea86b08c7b36bad26f999ee71adc4e4/tests/unit/fixtures/CAL/film20240620_003.tif",
+    "bytes": 3745748,
+    "sha256": "8c3ba17690a0ecf819b8544c41f93e66f68946d0035ab53e691ee4a42a1f6cee",
+    "size": [
+      914,
+      682
+    ]
+  },
+  "film20240620_004.tif": {
+    "group": "film20240620",
+    "url": "https://raw.githubusercontent.com/LuisOlivaresJ/Dosepy/77f91f872ea86b08c7b36bad26f999ee71adc4e4/tests/unit/fixtures/CAL/film20240620_004.tif",
+    "bytes": 3745748,
+    "sha256": "4819ee321452f583e8e77b75e6f53f17ee0a1f74737ef8a79cc2193cf0a86882",
+    "size": [
+      914,
+      682
+    ]
+  },
+  "Film_a_20240711_002.tif": {
+    "group": "Film_a_20240711",
+    "url": "https://raw.githubusercontent.com/LuisOlivaresJ/Dosepy/77f91f872ea86b08c7b36bad26f999ee71adc4e4/tests/unit/fixtures/TO_DOSE/Film_a_20240711_002.tif",
+    "bytes": 2460620,
+    "sha256": "a79acb6d7f76b3375d8b8c8a51f42ed6673463b170f9cf5a4a1f35ee4ec7c3cb",
+    "size": [
+      914,
+      448
+    ]
+  },
+  "Film_a_20240711_003.tif": {
+    "group": "Film_a_20240711",
+    "url": "https://raw.githubusercontent.com/LuisOlivaresJ/Dosepy/77f91f872ea86b08c7b36bad26f999ee71adc4e4/tests/unit/fixtures/TO_DOSE/Film_a_20240711_003.tif",
+    "bytes": 2460620,
+    "sha256": "3a5825180753270b5b3432f8b404aa1376a0ac95a5a7160da7d3ae38e6012f75",
+    "size": [
+      914,
+      448
+    ]
+  },
+  "Film_a_20240711_004.tif": {
+    "group": "Film_a_20240711",
+    "url": "https://raw.githubusercontent.com/LuisOlivaresJ/Dosepy/77f91f872ea86b08c7b36bad26f999ee71adc4e4/tests/unit/fixtures/TO_DOSE/Film_a_20240711_004.tif",
+    "bytes": 2460620,
+    "sha256": "497b6b3314eac00c10887b75cb33445c016dc7eddb8ce2be3853c9e5fdd23846",
+    "size": [
+      914,
+      448
+    ]
+  },
+  "Film_a_20240711_005.tif": {
+    "group": "Film_a_20240711",
+    "url": "https://raw.githubusercontent.com/LuisOlivaresJ/Dosepy/77f91f872ea86b08c7b36bad26f999ee71adc4e4/tests/unit/fixtures/TO_DOSE/Film_a_20240711_005.tif",
+    "bytes": 2460620,
+    "sha256": "4b12bcb011ca09db0fc0304a586acd943682564ef59c0bbd899aec145d1fc8e7",
+    "size": [
+      914,
+      448
+    ]
+  },
+  "Film_b_20240711_002.tif": {
+    "group": "Film_b_20240711",
+    "url": "https://raw.githubusercontent.com/LuisOlivaresJ/Dosepy/77f91f872ea86b08c7b36bad26f999ee71adc4e4/tests/unit/fixtures/TO_DOSE/Film_b_20240711_002.tif",
+    "bytes": 2389224,
+    "sha256": "a50a50a3b1bdf55ae10c746ec9a9a915d73e78f387112c3ac52b6e2b46445870",
+    "size": [
+      914,
+      435
+    ]
+  },
+  "Film_b_20240711_003.tif": {
+    "group": "Film_b_20240711",
+    "url": "https://raw.githubusercontent.com/LuisOlivaresJ/Dosepy/77f91f872ea86b08c7b36bad26f999ee71adc4e4/tests/unit/fixtures/TO_DOSE/Film_b_20240711_003.tif",
+    "bytes": 2389224,
+    "sha256": "025aeaac9e3bea0307ce41b1aeaa5dd74c010c32fb77373a8cebad8077874d2c",
+    "size": [
+      914,
+      435
+    ]
+  },
+  "Film_b_20240711_004.tif": {
+    "group": "Film_b_20240711",
+    "url": "https://raw.githubusercontent.com/LuisOlivaresJ/Dosepy/77f91f872ea86b08c7b36bad26f999ee71adc4e4/tests/unit/fixtures/TO_DOSE/Film_b_20240711_004.tif",
+    "bytes": 2389224,
+    "sha256": "d6110978395a3570205354d2f1d2c49cbe5930581cb6d19d9fb2393bffbb71fa",
+    "size": [
+      914,
+      435
+    ]
+  },
+  "Film_b_20240711_005.tif": {
+    "group": "Film_b_20240711",
+    "url": "https://raw.githubusercontent.com/LuisOlivaresJ/Dosepy/77f91f872ea86b08c7b36bad26f999ee71adc4e4/tests/unit/fixtures/TO_DOSE/Film_b_20240711_005.tif",
+    "bytes": 2389224,
+    "sha256": "7784a96c62b13ac9716445491b235f879630a2fc28eeaabe9cf46a21c79a00ff",
+    "size": [
+      914,
+      435
+    ]
+  },
+  "PhotoWarehouse-5-dollar-scan.JPG": {
+    "group": "holdaway",
+    "url": "https://cdn.hackaday.io/files/1628426967032128/PhotoWarehouse-5-dollar-scan.JPG",
+    "bytes": 9081518,
+    "sha256": "b7b82464a50169cbd16c06761a2b3d52f2d2e6c238a6e1dd9fe3ccabc3982490",
+    "size": [
+      3648,
+      5444
+    ]
+  },
+  "WPS-15-dollar-scan.JPG": {
+    "group": "holdaway",
+    "url": "https://cdn.hackaday.io/files/1628426967032128/WPS-15-dollar-scan.JPG",
+    "bytes": 6054587,
+    "sha256": "fb1cefdf74c4532e9b90c3f9e5c0249ed26e1f135d082555f1b170dc93378188",
+    "size": [
+      3649,
+      5444
+    ]
+  },
+  "_MG_9631-full.jpg": {
+    "group": "holdaway",
+    "url": "https://cdn.hackaday.io/files/1628426967032128/_MG_9631-full.jpg",
+    "bytes": 10799429,
+    "sha256": "4c14c33f1830b0e48f951b223ba766ca3a9fa6f2289c1dbac6a57fa28d41545d",
+    "size": [
+      3556,
+      5334
+    ]
+  },
+  "pcdwf.jpg": {
+    "group": "perkins",
+    "url": "https://www.astrocruise.com/articles/film/pcdwf.jpg",
+    "bytes": 14237,
+    "sha256": "e3da22a0c0596bf834536804ad84668ea591f826ab57b8de851f0bc40e334fb0",
+    "size": [
+      316,
+      353
+    ]
+  },
+  "psswf.jpg": {
+    "group": "perkins",
+    "url": "https://www.astrocruise.com/articles/film/psswf.jpg",
+    "bytes": 25774,
+    "sha256": "98a2154ee082d881663ac1617394cff4e7f3f39ff90e6ceb0ed54a96e531e00b",
+    "size": [
+      365,
+      392
+    ]
+  }
+}
