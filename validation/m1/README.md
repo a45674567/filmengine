@@ -22,3 +22,14 @@ Other leads excluded from repeat statistics
 ## Verify the sources
 
 From this directory run `python sources.py --fetch` once (56,612,165 bytes), then `python sources.py` offline. The manifest pins URLs, lengths, SHA-256 and width × height. A mismatch stops the run. Files stay in the ignored local cache. Respect each author's terms. Dosepy publishes an [MIT license](https://github.com/LuisOlivaresJ/Dosepy/blob/77f91f872ea86b08c7b36bad26f999ee71adc4e4/LICENSE). We distribute measurements and code only.
+
+## Reproduce the [physical repeat measurements](../../research/validation/scanner/public/)
+
+Use Python 3.12 in a virtual environment. From this directory run the following after fetching the inputs.
+
+```sh
+python -m pip install -r requirements.txt
+python repeats.py results/numpy
+```
+
+For the published spectra, install the [optional PhysicsNeMo environment](../../research/validation/scanner/#use-it) as well and run `python repeats.py --backend physicsnemo results/nemo`. There is no resizing or tone correction. A separate repeat-only estimator avoids inventing dark frames, references or independent exposures.
